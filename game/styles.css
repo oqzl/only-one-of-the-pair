@@ -1,0 +1,69 @@
+/* styles.css — Only One of the Pair. Flat, warm, one painted room. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Optimistic AI VF", system-ui, sans-serif; background: #241f1a; color: #f3ecdd; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 18px; background: #2e2822; }
+.topbar h1 { margin: 0; font-size: 22px; letter-spacing: .02em; }
+.topbar p { margin: 2px 0 0; font-size: 13px; color: #cbbfa5; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.top-actions button, .ending-card button { background: #b3543f; color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+.top-actions button:hover, .ending-card button:hover { background: #c96450; }
+.counter { font-size: 13px; color: #cbbfa5; min-width: 64px; text-align: right; }
+
+#scene-wrap { max-width: 1100px; margin: 0 auto; padding: 12px 12px 0; }
+#scene { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); aspect-ratio: 1448 / 1086; background: #2c2c3e; }
+#painting { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.spot-art.layer { position: absolute; object-fit: fill; }
+.departure-wipe { position: absolute; left: 6%; top: 21%; width: 89%; height: 62%; background: #252a38; display: none; pointer-events: none; }
+#scene.blank .departure-wipe { display: block; }
+
+#spots { position: absolute; inset: 0; }
+.spot { position: absolute; background: transparent; border: none; border-radius: 10px; cursor: pointer; padding: 0; }
+.spot-art { width: 100%; height: 100%; display: block; pointer-events: none; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 5px rgba(20,18,30,.35)); }
+.spot.bounce .spot-art { animation: hop .45s ease; }
+@keyframes hop { 0% { transform: translateY(0) scale(1,1); } 30% { transform: translateY(-11px) scale(.96,1.05); } 55% { transform: translateY(0) scale(1.06,.93); } 75% { transform: translateY(-4px) scale(1,1); } 100% { transform: translateY(0) scale(1,1); } }
+.spot:hover, .spot:focus-visible { outline: none; }
+.spot .spot-label { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); background: #241f1a; color: #f0c75e; font-size: 12px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 5; }
+.spot:hover .spot-label, .spot:focus-visible .spot-label { opacity: 1; }
+body.show-spots .spot { background: transparent; }
+body.show-spots .spot .spot-label { opacity: 1; bottom: auto; top: -6px; transform: translate(-50%, -100%); }
+body.show-spots .spot[data-id="shelf"] .spot-label { top: auto; bottom: -4px; transform: translate(-50%, 100%); left: 50%; }
+body.show-spots .spot[data-id="door"] .spot-label { left: auto; right: 0; transform: translate(0, -100%); }
+body.show-spots .spot[data-id="gloves"] .spot-label, body.show-spots .spot[data-id="sleeve"] .spot-label { top: auto; bottom: -4px; transform: translate(-50%, 100%); }
+
+#notebook { margin-top: 12px; background: #f7f2df; color: #33302b; border-radius: 12px; padding: 14px 18px; }
+#notebook h2 { margin: 0 0 8px; font-size: 16px; }
+#notebook-rows { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+#notebook-rows li.done { text-decoration: line-through; color: #8a8172; }
+#notebook-rows li.done::after { content: " — paid off"; font-size: 12px; }
+#return-order { font-weight: 600; margin: 10px 0 0; }
+
+#hud { max-width: 1100px; margin: 12px auto 20px; padding: 0 12px; display: flex; gap: 12px; align-items: stretch; }
+#dialogue { flex: 1; display: flex; gap: 14px; background: #f7f2df; color: #2b2620; border-radius: 12px; padding: 14px 16px; min-height: 96px; }
+#portrait { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: #b3543f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+#speaker-name { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #7a6a52; }
+#dialogue-line { margin: 4px 0 0; font-size: 16.5px; line-height: 1.5; }
+#inventory { flex: 0 0 230px; background: #2e2822; border-radius: 12px; padding: 12px 14px; }
+.inventory-label { font-size: 11px; letter-spacing: .14em; color: #cbbfa5; }
+#inventory-slots { display: flex; gap: 10px; margin-top: 8px; }
+/* Narrow screens (phones): the dialogue gets the full width and the
+   inventory drops below it, instead of squeezing the text into a column
+   beside the portrait and the slots. The portrait shrinks too. */
+@media (max-width: 700px) {
+  #hud { flex-direction: column; }
+  #inventory { flex: 0 0 auto; }
+  #dialogue { gap: 10px; padding: 12px; }
+  #portrait { flex-basis: 40px; width: 40px; height: 40px; font-size: 18px; }
+  .topbar { flex-wrap: wrap; }
+}
+.slot { width: 92px; min-height: 62px; border: 2px dashed #6b5d49; border-radius: 10px; background: #38302a; color: #f3ecdd; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; cursor: pointer; padding: 6px 4px; text-align: center; }
+.slot.filled { border-style: solid; border-color: #a68d64; }
+.slot.selected { border-color: #f0c75e; background: #4a3d2c; box-shadow: 0 0 0 2px rgba(240,199,94,.4); }
+.slot .slot-icon { font-size: 20px; line-height: 1; }
+.slot .slot-icon-img { width: 40px; height: 32px; object-fit: contain; }
+.slot.empty { color: #8f887a; cursor: default; }
+
+#ending { position: absolute; inset: 0; background: rgba(24,19,15,.82); display: flex; align-items: center; justify-content: center; }
+#ending[hidden] { display: none; }
+.ending-card { background: #f7f2df; color: #2b2620; border-radius: 16px; padding: 28px 34px; text-align: center; max-width: 520px; }
+.ending-card h2 { margin: 10px 0 6px; letter-spacing: .18em; }
+.blank-board { background: #2e2a26; color: #8f887a; font-family: monospace; border-radius: 8px; padding: 16px; }

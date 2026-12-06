@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only One of the Pair — a point and click game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="title-block">
+    <h1>Only One of the Pair</h1>
+    <p id="tagline">An unmanned station, on its last day. Nothing here changes — except what it means.</p>
+  </div>
+  <div class="top-actions">
+    <span id="click-counter" class="counter">0 clicks</span>
+    <button id="spots-toggle" type="button">Show hotspots</button>
+    <button id="notebook-toggle" type="button">Notebook (N)</button>
+    <button id="restart" type="button">Restart</button>
+    <button id="lang-toggle" type="button">日本語</button>
+  </div>
+</header>
+
+<main id="scene-wrap">
+  <div id="scene" role="application" aria-label="The waiting room of an unmanned station">
+    <!-- The room: one composed illustration, split into sprite layers
+         under game/assets/layers/. render.js lays each hotspot's layers
+         at their exact place in the painting, so they can hop when
+         clicked without ever leaving the picture. -->
+    <img id="painting" src="assets/layers/background-scene.png" alt="">
+    <div id="spots"></div>
+
+    <section id="ending" hidden>
+      <div class="ending-card">
+        <div class="blank-board" id="blank-board">— the board is blank —</div>
+        <h2>THE END</h2>
+        <p id="ending-text">All three pairs returned. Four people on a four-seat bench.<br>The last train was never coming, and nobody needed it to.</p>
+        <p id="ending-stats"></p>
+        <button id="play-again" type="button">Play again</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="notebook" hidden>
+    <h2 id="notebook-title">Your notebook — things that do not add up, yet</h2>
+    <ul id="notebook-rows"></ul>
+    <p id="return-order"></p>
+  </section>
+</main>
+
+<footer id="hud">
+  <div id="dialogue">
+    <div id="portrait" aria-hidden="true">M</div>
+    <div class="dialogue-text">
+      <div id="speaker-name">The man at the desk</div>
+      <p id="dialogue-line"></p>
+    </div>
+  </div>
+  <div id="inventory" aria-label="Inventory">
+    <span class="inventory-label" id="inventory-label">INVENTORY</span>
+    <div id="inventory-slots"></div>
+  </div>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
