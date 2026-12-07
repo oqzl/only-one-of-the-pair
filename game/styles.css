@@ -9,7 +9,12 @@ body { margin: 0; font-family: "Optimistic AI VF", system-ui, sans-serif; backgr
 .top-actions button:hover, .ending-card button:hover { background: #c96450; }
 .counter { font-size: 13px; color: #cbbfa5; min-width: 64px; text-align: right; }
 
-#scene-wrap { max-width: 1100px; margin: 0 auto; padding: 12px 12px 0; }
+/* Wide screens: the painting takes the left, and everything the player
+   reads lives in one column on the right — inventory on top, then the
+   dialogue, then the notebook filling what height is left. */
+#layout { display: flex; gap: 14px; max-width: 1560px; margin: 0 auto; padding: 12px 16px 20px; align-items: stretch; }
+#stage-col { flex: 1 1 auto; min-width: 0; }
+#side { flex: 0 0 360px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 #scene { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); aspect-ratio: 1448 / 1086; background: #2c2c3e; }
 #painting { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .spot-art.layer { position: absolute; object-fit: fill; }
@@ -30,27 +35,28 @@ body.show-spots .spot[data-id="shelf"] .spot-label { top: auto; bottom: -4px; tr
 body.show-spots .spot[data-id="door"] .spot-label { left: auto; right: 0; transform: translate(0, -100%); }
 body.show-spots .spot[data-id="gloves"] .spot-label, body.show-spots .spot[data-id="sleeve"] .spot-label { top: auto; bottom: -4px; transform: translate(-50%, 100%); }
 
-#notebook { margin-top: 12px; background: #f7f2df; color: #33302b; border-radius: 12px; padding: 14px 18px; }
+#notebook { background: #f7f2df; color: #33302b; border-radius: 12px; padding: 14px 18px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 #notebook h2 { margin: 0 0 8px; font-size: 16px; }
 #notebook-rows { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
 #notebook-rows li.done { text-decoration: line-through; color: #8a8172; }
 #notebook-rows li.done::after { content: " — paid off"; font-size: 12px; }
 #return-order { font-weight: 600; margin: 10px 0 0; }
 
-#hud { max-width: 1100px; margin: 12px auto 20px; padding: 0 12px; display: flex; gap: 12px; align-items: stretch; }
-#dialogue { flex: 1; display: flex; gap: 14px; background: #f7f2df; color: #2b2620; border-radius: 12px; padding: 14px 16px; min-height: 96px; }
+#dialogue { display: flex; gap: 14px; background: #f7f2df; color: #2b2620; border-radius: 12px; padding: 14px 16px; min-height: 96px; }
 #portrait { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: #b3543f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
 #speaker-name { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #7a6a52; }
 #dialogue-line { margin: 4px 0 0; font-size: 16.5px; line-height: 1.5; }
-#inventory { flex: 0 0 230px; background: #2e2822; border-radius: 12px; padding: 12px 14px; }
+#inventory { background: #2e2822; border-radius: 12px; padding: 12px 14px; }
 .inventory-label { font-size: 11px; letter-spacing: .14em; color: #cbbfa5; }
 #inventory-slots { display: flex; gap: 10px; margin-top: 8px; }
-/* Narrow screens (phones): the dialogue gets the full width and the
-   inventory drops below it, instead of squeezing the text into a column
-   beside the portrait and the slots. The portrait shrinks too. */
+/* Narrow screens: the two columns stack — painting first, then the
+   side column (inventory, dialogue, notebook) below it, full width. */
+@media (max-width: 900px) {
+  #layout { flex-direction: column; }
+  #side { flex: 0 0 auto; width: 100%; }
+  #notebook { overflow-y: visible; }
+}
 @media (max-width: 700px) {
-  #hud { flex-direction: column; }
-  #inventory { flex: 0 0 auto; }
   #dialogue { gap: 10px; padding: 12px; }
   #portrait { flex-basis: 40px; width: 40px; height: 40px; font-size: 18px; }
   .topbar { flex-wrap: wrap; }
